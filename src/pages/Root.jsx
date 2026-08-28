@@ -1,6 +1,6 @@
 import { Box } from "@mui/material";
-import Appbar from "component/Appbar";
-import Drawerr from "component/Drawerr";
+import Appbar from "components/Appbar";
+import Drawerr from "components/Drawerr";
 import { Outlet } from "react-router";
 const drawerWidth = 240;
 export default function Root() {
@@ -8,7 +8,7 @@ export default function Root() {
     <div>
       <Appbar drawerWidth={drawerWidth} />
       <Drawerr drawerWidth={drawerWidth} />
-    <Box
+    <Box component="main"
     sx={{ml: `${drawerWidth}px`, display:"flex", justifyContent:"center", mt:"60px"}}>
         <Outlet />
     </Box>
