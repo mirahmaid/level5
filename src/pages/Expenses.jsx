@@ -1,32 +1,152 @@
-import Card from '@mui/material/Card';
-import CardActions from '@mui/material/CardActions';
-import CardContent from '@mui/material/CardContent';
-import CardMedia from '@mui/material/CardMedia';
-import Button from '@mui/material/Button';
-import Typography from '@mui/material/Typography';
+import { IconButton, Paper, Typography } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
 export default function Expenses() {
   return (
     <div>
-    <Card sx={{ maxWidth: 345 }}>
-      <CardMedia
-        sx={{ height: 140 }}
-        image="https://mui.com/static/images/cards/contemplative-reptile.jpg"
-        title="green iguana"
-      />
-      <CardContent>
-        <Typography gutterBottom variant="h5" component="div">
-          Lizard
+      <Paper
+        sx={{
+          width: "350px",
+          display: "flex",
+          justifyContent: "space-between",
+          mt: "25px",
+          pb: "10px",
+          pt: "10px",
+          pl: "10px",
+          position: "relative",
+        }}
+      >
+        <Typography
+          variant="h5"
+          sx={{
+            ml: "15px",
+            fontSize: "20px",
+          }}
+        >
+          Book
         </Typography>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          Lizards are a widespread group of squamate reptiles, with over 6,000
-          species, ranging across all continents except Antarctica
+        <Typography
+          variant="h6"
+          sx={{
+            mr: "35px",
+            fontSize: "20px",
+            fontWeight: "600",
+            opacity: "0.7",
+          }}
+        >
+          100$
         </Typography>
-      </CardContent>
-      <CardActions>
-        <Button size="small">Share</Button>
-        <Button size="small">Learn More</Button>
-      </CardActions>
-    </Card>
+        <IconButton sx={{ position: "absolute", top: "0", right: "0" }}>
+          <CloseIcon />
+        </IconButton>
+      </Paper>
+        <Paper
+        sx={{
+          width: "350px",
+          display: "flex",
+          justifyContent: "space-between",
+          mt: "25px",
+          pb: "10px",
+          pt: "10px",
+          pl: "10px",
+          position: "relative",
+        }}
+      >
+        <Typography
+          variant="h5"
+          sx={{
+            ml: "15px",
+            fontSize: "20px",
+          }}
+        >
+          Book
+        </Typography>
+        <Typography
+          variant="h6"
+          sx={{
+            mr: "35px",
+            fontSize: "20px",
+            fontWeight: "600",
+            opacity: "0.7",
+          }}
+        >
+          100$
+        </Typography>
+        <IconButton sx={{ position: "absolute", top: "0", right: "0" }}>
+          <CloseIcon />
+        </IconButton>
+      </Paper>
+        <Paper
+        sx={{
+          width: "350px",
+          display: "flex",
+          justifyContent: "space-between",
+          mt: "25px",
+          pb: "10px",
+          pt: "10px",
+          pl: "10px",
+          position: "relative",
+        }}
+      >
+        <Typography
+          variant="h5"
+          sx={{
+            ml: "15px",
+            fontSize: "20px",
+          }}
+        >
+          Book
+        </Typography>
+        <Typography
+          variant="h6"
+          sx={{
+            mr: "35px",
+            fontSize: "20px",
+            fontWeight: "600",
+            opacity: "0.7",
+          }}
+        >
+          100$
+        </Typography>
+        <IconButton sx={{ position: "absolute", top: "0", right: "0" }}>
+          <CloseIcon />
+        </IconButton>
+      </Paper>
+        <Paper
+        sx={{
+          width: "350px",
+          display: "flex",
+          justifyContent: "space-between",
+          mt: "25px",
+          pb: "10px",
+          pt: "10px",
+          pl: "10px",
+          position: "relative",
+        }}
+      >
+        <Typography
+          variant="h5"
+          sx={{
+            ml: "15px",
+            fontSize: "20px",
+          }}
+        >
+          Book
+        </Typography>
+        <Typography
+          variant="h6"
+          sx={{
+            mr: "35px",
+            fontSize: "20px",
+            fontWeight: "600",
+            opacity: "0.7",
+          }}
+        >
+          100$
+        </Typography>
+        <IconButton sx={{ position: "absolute", top: "0", right: "0" }}>
+          <CloseIcon />
+        </IconButton>
+      </Paper>
     </div>
-  )
+  );
 }
