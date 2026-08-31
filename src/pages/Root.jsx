@@ -1,12 +1,15 @@
 import { Box, createTheme, CssBaseline, ThemeProvider } from "@mui/material";
 import { pink } from "@mui/material/colors";
-import Appbar from "components/Appbar";
-import Drawerr from "components/Drawerr";
+import Appbar from "component/Appbar";
+import Drawerr from "component/Drawerr";
 import { useState } from "react";
 import { Outlet } from "react-router";
 const drawerWidth = 240;
 export default function Root() {
-    const [myMode, setMyMode] = useState("dark");
+    const [myMode, setMyMode] = useState(
+      localStorage.getItem("currentMode") === null ? "dark" :
+      localStorage.getItem("currentMode") === "light" ? "light" : "dark"
+    );
   const darkTheme = createTheme({
   palette: {
     // @ts-ignore
