@@ -3,11 +3,17 @@ import { indigo } from "@mui/material/colors";
 import InputAdornment from "@mui/material/InputAdornment";
 import TextField from "@mui/material/TextField";
 import ArrowIcon from "@mui/icons-material/ArrowForward";
+
 const ColorButton = styled(Button)(({ theme }) => ({
   color: theme.palette.getContrastText(indigo[500]),
-  backgroundColor: indigo[500],
+
+  // @ts-ignore
+  backgroundColor: theme.palette.mira.main,
+
   "&:hover": {
-    backgroundColor: indigo[700],
+    // @ts-ignore
+    backgroundColor: theme.palette.mira.main,
+    scale: "0.9",
   },
 }));
 
@@ -16,12 +22,14 @@ export default function Add() {
     <Box component="form" sx={{ width: "400px" }}>
       <TextField
         label="Title"
-        fullWidth={true}
+        fullWidth
         sx={{ m: 1 }}
         slotProps={{
           input: {
             startAdornment: (
-              <InputAdornment position="start">👉</InputAdornment>
+              <InputAdornment position="start">
+                👉
+              </InputAdornment>
             ),
           },
         }}
@@ -31,19 +39,26 @@ export default function Add() {
       <br />
 
       <TextField
-        label="price"
+        label="Price"
         sx={{ m: 1 }}
-        fullWidth={true}
+        fullWidth
         slotProps={{
           input: {
-            startAdornment: <InputAdornment position="start">$</InputAdornment>,
+            startAdornment: (
+              <InputAdornment position="start">
+                $
+              </InputAdornment>
+            ),
           },
         }}
         variant="filled"
       />
-      <ColorButton variant="contained" sx={{ ml: "300px", mt: "10px" }}>
-        Submit
-        <ArrowIcon />
+
+      <ColorButton
+        variant="contained"
+        sx={{ ml: "300px", mt: "10px" }}
+      >
+        Submit <ArrowIcon />
       </ColorButton>
     </Box>
   );
