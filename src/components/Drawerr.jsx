@@ -16,9 +16,11 @@ import AddBoxIcon from "@mui/icons-material/AddBox";
 import AccountBoxIcon from "@mui/icons-material/AccountBox";
 import TuneIcon from "@mui/icons-material/Tune";
 import LogoutIcon from "@mui/icons-material/Logout";
-import { useNavigate } from "react-router";
+import {useLocation, useNavigate } from "react-router";
 import { Brightness4, Brightness7 } from "@mui/icons-material";
 export default function Drawerr({ drawerWidth, setMyMode }) {
+  let locate = useLocation();
+  console.log(locate.pathname);
   let navigate = useNavigate();
   const theme = useTheme();
   return (
@@ -51,7 +53,10 @@ export default function Drawerr({ drawerWidth, setMyMode }) {
 
   <Divider />
 
-        <ListItem disablePadding>
+        <ListItem disablePadding sx={{
+            // @ts-ignore
+            bgcolor: locate.pathname === "/" ? theme.palette.mira.main : null,
+          }}>
           <ListItemButton
             onClick={() => {
               navigate("/");
@@ -64,7 +69,10 @@ export default function Drawerr({ drawerWidth, setMyMode }) {
           </ListItemButton>
         </ListItem>
 
-        <ListItem disablePadding>
+        <ListItem disablePadding sx={{
+            // @ts-ignore
+            bgcolor: locate.pathname === "/add" ? theme.palette.mira.main : null,
+          }}>
           <ListItemButton
             onClick={() => {
               navigate("add");
