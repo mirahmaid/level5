@@ -3,12 +3,20 @@ import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
 import Link from "@mui/material/Link";
 import Avatar from "@mui/material/Avatar";
-export default function Appbar({ drawerWidth }) {
+import { IconButton } from "@mui/material";
+import MenuIcon from '@mui/icons-material/Menu';
+// @ts-ignore
+export default function Appbar({ drawerWidth , showDrawer}) {
   return (
     <AppBar
       position="static"
       sx={{ width: `calc(100% - ${drawerWidth}px)`, ml: `${drawerWidth}px` }}>
       <Toolbar>
+        <IconButton sx={{display: {sm:"none"}, color:"inherit", mr:"10px"}} 
+        onClick={() => {
+          showDrawer()
+        }
+        }><MenuIcon/></IconButton>
         <Link
           href="/"
           sx={{

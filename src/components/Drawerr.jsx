@@ -1,5 +1,4 @@
 import {
-  Button,
   Divider,
   Drawer,
   IconButton,
@@ -8,7 +7,6 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
-  Toolbar,
   useTheme,
 } from "@mui/material";
 import MonetizationOnIcon from "@mui/icons-material/MonetizationOn";
@@ -18,7 +16,8 @@ import TuneIcon from "@mui/icons-material/Tune";
 import LogoutIcon from "@mui/icons-material/Logout";
 import {useLocation, useNavigate } from "react-router";
 import { Brightness4, Brightness7 } from "@mui/icons-material";
-export default function Drawerr({ drawerWidth, setMyMode }) {
+// @ts-ignore
+export default function Drawerr({  drawerWidth, setMyMode,hideDrawer, Display, typeDrawer}) {
   let locate = useLocation();
   console.log(locate.pathname);
   let navigate = useNavigate();
@@ -26,7 +25,7 @@ export default function Drawerr({ drawerWidth, setMyMode }) {
   return (
     <Drawer
       sx={{
-         display: {xs: "none" , sm:"block"},
+         display: {xs: Display , sm:"block"},
         width: `${drawerWidth}px`,
         flexShrink: 0,
         "& .MuiDrawer-paper": {
@@ -34,8 +33,13 @@ export default function Drawerr({ drawerWidth, setMyMode }) {
           boxSizing: "border-box",
         },
       }}
-      variant="permanent"
+       variant={typeDrawer}
       anchor="left"
+      open={true}
+      onClose={() => {
+        hideDrawer()
+      }
+      }
     >
       <List>
 
