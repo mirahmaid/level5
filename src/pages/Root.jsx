@@ -2,9 +2,10 @@ import { Box, createTheme, CssBaseline, ThemeProvider } from "@mui/material";
 import { teal } from "@mui/material/colors";
 import Appbar from "components/Appbar";
 import Drawerr from "components/Drawerr";
-import { useState } from "react";
+import {  useMemo,useState } from "react";
 import { Outlet } from "react-router";
-
+import React from "react";
+import getDesignToknes from "styles/Theme";
 const drawerWidth = 240;
 
 export default function Root() {
@@ -33,6 +34,9 @@ export default function Root() {
           }),
     },
   });
+   const Theme = React.useMemo(() =>
+    createTheme(getDesignToknes(mode)) , [mode]
+  );
 const [Display, setDisplay] = useState("none");
  const [typeDrawer, setTypeDrawer] = useState("permanent");
   const showDrawer = () => {
