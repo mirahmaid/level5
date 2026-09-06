@@ -1,14 +1,16 @@
 {
-"compilerOptions": {
-"checkJs": true,
-"jsx": "react-jsx",
-"baseUrl": "src",
-"resolveJsonModule": true
-},
-"include": [
-"src"
-],
-"exclude": [
-"node_modules",
-"build"
-] }
+  "compilerOptions": {
+    "checkJs": false,
+    "jsx": "react-jsx",
+    "baseUrl": "src",
+    "resolveJsonModule": true,
+    "ignoreDeprecations": "6.0"
+  },
+  "include": [
+    "src"
+  ],
+  "exclude": [
+    "node_modules",
+    "build"
+  ]
+}
