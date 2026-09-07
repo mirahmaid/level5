@@ -8,7 +8,7 @@ import { Outlet } from "react-router-dom";
 import getDesignToknes from "styles/Theme";
 const drawerWidth = 240;
 export default function Root() {
-  const [mode, setmode] = useState(
+  const [mode, setMyMode] = useState(
     localStorage.getItem("currentMode") === null
       ? "dark"
       : localStorage.getItem("currentMode") === "light"
@@ -39,13 +39,7 @@ export default function Root() {
           drawerWidth={drawerWidth}
           showDrawer={showDrawer}
         />
-        <Drawerr
-          drawerWidth={drawerWidth}
-          setMyMode={setmode}
-          Display={Display}
-          typeDrawer={typeDrawer}
-          hideDrawer={hideDrawer}
-        />
+         <Drawerr {...{drawerWidth,setMyMode, Display, typeDrawer, hideDrawer}}/>
         <Box
           component="main"
           sx={{

@@ -1,4 +1,5 @@
 import {
+  Box,
   Divider,
   Drawer,
   IconButton,
@@ -30,6 +31,7 @@ export default function Drawerr({  drawerWidth, setMyMode,hideDrawer, Display, t
   let navigate = useNavigate();
   const theme = useTheme();
   return (
+    <Box component="nav">
     <Drawer
       sx={{
          display: {xs: Display , sm:"block"},
@@ -98,5 +100,6 @@ export default function Drawerr({  drawerWidth, setMyMode,hideDrawer, Display, t
         </ListItem> 
       </List>
     </Drawer>
+    </Box>
   );
 }
