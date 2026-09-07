@@ -4,12 +4,20 @@ import { useEffect } from "react";
 import { useState } from "react";
 export default function Expenses() {
   let amount = 0;
+  const deleteFun = (item) => {
+          fetch(`http://localhost:3000/myData/${item.id}`,{ method: "DELETE"})
+          const newArr = myData.filter((myObject) => {
+            return myObject.id !== item.id
+          }
+          )
+          setMyData(newArr)
+        }
   const [myData, setMyData] = useState([]);
   useEffect(() => {
     fetch("http://localhost:3000/myData")
 .then((response) => response.json())
 .then((data) => setMyData(data));
-  }, [myData]) 
+  }, []) 
   return (
     <Box>
       {myData.map((item) => {
@@ -47,9 +55,9 @@ export default function Expenses() {
         >
           {item.price}$
         </Typography> 
-        <IconButton sx={{ position: "absolute", top: "0", right: "0" }}  onClick={() => {
-          fetch(`http://localhost:3000/myData/${item.id}`,{ method: "DELETE"})
-        }
+       <IconButton sx={{ position: "absolute", top: "0", right: "0" }}
+        onClick={() => deleteFun(item)
+        
         }>
           <CloseIcon />
         </IconButton>
